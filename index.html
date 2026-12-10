@@ -5,40 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Century 21 Economic Map</title>
 <meta name="claude:search" content="An interactive presentation map of the 1962 Seattle World's Fair and its effect on Seattle's economy. A projected street map of the Seattle Center campus shows the real grid, the buildings left behind by the fair, and the monorail line to Westlake. Six numbered stops carry a green, yellow or red economic marker, a then-and-now photo pair, the source behind the claim, and a timed speaker script for a five to seven minute classroom presentation.">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Plan: Century 21 era paper ground, deep navy ink, gold for 1962 era marks, teal for live UI,
+  /* Plan: warm 1962 newsprint ground, brown-black ink, gold for 1962 era marks, warm brown for live UI,
      green/amber/red owned entirely by the economic markers. Map colours are their own token set.
      Layout: header, projected street map left, stop detail right, timer bar pinned bottom. */
   :root{
-    --paper:#F4F1E8; --surface:#FFFFFF; --sunk:#EAE5D8;
-    --ink:#1A2335; --ink-soft:#5B6479; --line:#D8D1C0;
-    --accent:#1C5E7A; --gold:#A8761F;
-    --gain:#1C7347; --flat:#B07614; --loss:#AE3327;
-    --gain-bg:#E2F0E8; --flat-bg:#F6EBD6; --loss-bg:#F8E4E1;
-    --land:#E6E1D2; --road:#FFFFFF; --road-edge:#C2BAA4; --road-ink:#6F6959;
-    --bldg:#CEC6B0; --bldg-edge:#A69D86; --plaza:#DEE6CE; --green:#C8DAB6;
-    --shadow:0 1px 2px rgba(26,35,53,.07),0 8px 24px rgba(26,35,53,.07);
+    --paper:#EFE7D6; --surface:#FBF7EE; --sunk:#E4DAC4;
+    --ink:#2B2118; --ink-soft:#6A5C4B; --line:#D6C9AE;
+    --accent:#6E4A2C; --gold:#9A6B1C;
+    --gain:#456B26; --flat:#C99A2E; --loss:#A33A24; --flat-ink:#7E540A;
+    --gain-bg:#E5E8D1; --flat-bg:#F3E3BF; --loss-bg:#F3DBD0;
+    --land:#E8DDC5; --road:#FBF6EA; --road-edge:#C4B593; --road-ink:#6E604A;
+    --bldg:#D2C3A3; --bldg-edge:#A99878; --plaza:#DCDDBD; --green:#C6CFA2;
+    --shadow:0 1px 2px rgba(43,33,24,.08),0 8px 24px rgba(43,33,24,.08);
+    --on-accent:#FBF7EE;
     color-scheme:light;
   }
   @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-    --paper:#121824; --surface:#1A2231; --sunk:#141B28;
-    --ink:#ECE8DE; --ink-soft:#98A1B4; --line:#2C374A;
-    --accent:#6BB8D8; --gold:#D9A854;
-    --gain:#56C491; --flat:#E0A746; --loss:#EC6E60;
-    --gain-bg:#16302A; --flat-bg:#312717; --loss-bg:#33201D;
-    --land:#161E2B; --road:#3A4659; --road-edge:#48566C; --road-ink:#8893A6;
-    --bldg:#28344A; --bldg-edge:#3A4860; --plaza:#1C2A2C; --green:#1E2E26;
+    --paper:#1B1814; --surface:#24201A; --sunk:#171411;
+    --ink:#EEE5D3; --ink-soft:#A99C87; --line:#3A3329;
+    --accent:#C9A27A; --gold:#D6AB5A; --on-accent:#1B1814;
+    --gain:#A3C172; --flat:#DDAE4E; --loss:#E2836A; --flat-ink:#DDAE4E;
+    --gain-bg:#262B1A; --flat-bg:#33291A; --loss-bg:#37231C;
+    --land:#211D18; --road:#3D362C; --road-edge:#4B4337; --road-ink:#A0937D;
+    --bldg:#383128; --bldg-edge:#4D4436; --plaza:#262A1E; --green:#242B1C;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
     color-scheme:dark; } }
   :root[data-theme="dark"]{
-    --paper:#121824; --surface:#1A2231; --sunk:#141B28;
-    --ink:#ECE8DE; --ink-soft:#98A1B4; --line:#2C374A;
-    --accent:#6BB8D8; --gold:#D9A854;
-    --gain:#56C491; --flat:#E0A746; --loss:#EC6E60;
-    --gain-bg:#16302A; --flat-bg:#312717; --loss-bg:#33201D;
-    --land:#161E2B; --road:#3A4659; --road-edge:#48566C; --road-ink:#8893A6;
-    --bldg:#28344A; --bldg-edge:#3A4860; --plaza:#1C2A2C; --green:#1E2E26;
+    --paper:#1B1814; --surface:#24201A; --sunk:#171411;
+    --ink:#EEE5D3; --ink-soft:#A99C87; --line:#3A3329;
+    --accent:#C9A27A; --gold:#D6AB5A; --on-accent:#1B1814;
+    --gain:#A3C172; --flat:#DDAE4E; --loss:#E2836A; --flat-ink:#DDAE4E;
+    --gain-bg:#262B1A; --flat-bg:#33291A; --loss-bg:#37231C;
+    --land:#211D18; --road:#3D362C; --road-edge:#4B4337; --road-ink:#A0937D;
+    --bldg:#383128; --bldg-edge:#4D4436; --plaza:#262A1E; --green:#242B1C;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
     color-scheme:dark; }
   *{box-sizing:border-box}
@@ -47,7 +48,10 @@
     font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5}
   h1,h2,h3{margin:0;text-wrap:balance}
   button{font:inherit;color:inherit;cursor:pointer}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  :focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:4px}
+  ::selection{background:var(--accent);color:var(--on-accent)}
+  *{scrollbar-color:var(--line) transparent;scrollbar-width:thin}
+  .pin:focus-visible{outline:none} .pin:focus-visible .ring{opacity:1}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -57,37 +61,45 @@
   .shell{min-height:100%;display:flex;flex-direction:column}
   .top{padding:14px 20px 12px;border-bottom:1px solid var(--line);background:var(--surface);
     display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline}
-  .wordmark{font-family:"DM Serif Display",Georgia,serif;font-size:25px;letter-spacing:-.01em;line-height:1.1}
-  .wordmark .era{color:var(--gold)}
-  .rq{font-size:13.5px;color:var(--ink-soft);max-width:62ch;flex:1 1 320px;min-width:0}
+  .wordmark{font-family:Barlow,sans-serif;font-weight:700;font-size:25px;letter-spacing:0;line-height:1.1}
+  .wordmark .era{color:inherit}
+  .rq{font-size:14.5px;color:var(--ink);max-width:62ch;flex:1 1 320px;min-width:0}
   .rq b{color:var(--ink);font-weight:600}
-  .topright{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .topright{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  @media (max-width:640px){ .topright{margin-left:0} }
   .ghost{background:transparent;border:1px solid var(--line);border-radius:7px;
     padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--ink-soft)}
   .ghost:hover{border-color:var(--accent);color:var(--accent)}
-  .ghost[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .ghost[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   @media (max-width:640px){ .top{padding:12px 16px} .wordmark{font-size:21px} }
+  .topright[hidden]{display:none}
 </style>
 <div class="shell">
   <header class="top">
     <h1 class="wordmark"><span class="era">Century 21</span> Economic Map</h1>
-    <p class="rq"><b>What was the effect of the 1962 Seattle World's Fair on Seattle's economy from 1962 to the present?</b> Six stops. Green, yellow, red.</p>
-    <div class="topright">
+    <p class="rq">What was the effect of the 1962 Seattle World's Fair on Seattle's economy from 1962 to the present?</p>
+    <div class="topright" hidden>
+      <button class="ghost" id="helpBtn" title="Instructions">How to play</button>
       <button class="ghost" id="driveBtn" aria-pressed="false" title="Keyboard: D">Drive mode</button>
-      <button class="ghost" id="scriptBtn" aria-pressed="false" title="Keyboard: S">Script</button>
+      <button class="ghost" id="fsBtn" aria-pressed="false" title="Keyboard: F">Full screen</button>
+      <button class="ghost" id="satBtn" aria-pressed="true" title="Keyboard: M">Satellite</button>
       <button class="ghost" id="themeBtn" title="Switch light / dark">Theme</button>
     </div>
   </header>
 
 <style>
-  .main{flex:1;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  .main{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
     gap:18px;padding:18px 20px 96px;align-items:start;max-width:1540px;width:100%;margin:0 auto}
   @media (max-width:980px){ .main{grid-template-columns:1fr;padding:16px 16px 104px} }
+  @media (min-width:981px){
+    .mapbox .mapsvg{height:min(calc(100vh - 236px), 900px);width:auto;max-width:100%;margin:0 auto}
+    .main>.panel[aria-live]{position:sticky;top:16px;max-height:calc(100vh - 96px);overflow:auto}
+  }
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
   .panel-hd{padding:11px 15px;border-bottom:1px solid var(--line);display:flex;
     align-items:center;gap:10px;flex-wrap:wrap}
   .panel-hd h2{font-family:"Barlow Condensed",sans-serif;font-size:13px;font-weight:700;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+    color:var(--ink-soft)}
 </style>
   <main class="main">
 
@@ -113,7 +125,8 @@
   .pin .ring{fill:none;stroke:var(--accent);stroke-width:2.5;opacity:0}
   .pin.active .ring{opacity:1}
   .pin .disc{stroke:var(--surface);stroke-width:2.5}
-  .pin .num{fill:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:13px;
+  .pin.flat .num{fill:#2B2118}
+  .pin .num{fill:var(--on-accent);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:13px;
     text-anchor:middle;pointer-events:none}
   .pin .cap{fill:var(--ink);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;
     text-anchor:middle;pointer-events:none;letter-spacing:.02em}
@@ -133,14 +146,14 @@
   .offband{margin:0 12px 12px;padding:11px 13px;border:1px dashed var(--line);
     border-radius:10px;background:var(--sunk)}
   .offband .cap{font-family:"Barlow Condensed",sans-serif;font-size:11.5px;font-weight:700;
-    letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:9px}
+    color:var(--ink-soft);margin-bottom:9px}
   .offrow{display:flex;gap:9px;flex-wrap:wrap}
   .offbtn{flex:1 1 180px;min-width:0;display:flex;gap:9px;align-items:center;text-align:left;
     background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
   .offbtn:hover{border-color:var(--loss)}
   .offbtn[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
   .offbtn .dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;
-    color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;background:var(--loss)}
+    color:var(--on-accent);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:14px;background:var(--loss)}
   .offbtn .t{font-size:13.5px;font-weight:600;line-height:1.25}
   .offbtn .s{font-size:11.5px;color:var(--ink-soft)}
   .lmkey{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px 11px}
@@ -152,7 +165,7 @@
   .lmcard svg{flex:none;width:30px;height:38px;overflow:visible}
   .lmcard .nm{font-size:12.5px;font-weight:600;line-height:1.2;min-width:0}
   .lmcard .mk{font-family:"Barlow Condensed",sans-serif;font-size:10.5px;font-weight:700;
-    letter-spacing:.07em;text-transform:uppercase}
+    }
   .legend{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 13px;align-items:center}
   .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);
     border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 6px;background:var(--surface)}
@@ -175,9 +188,10 @@
   .hud-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .hud-count,.hud-msg{background:var(--surface);border:1px solid var(--line);border-radius:999px;
     padding:4px 12px;font-size:12.5px;font-weight:600;box-shadow:var(--shadow)}
-  .hud-count{font-family:"Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  .hud-count{font-family:"Barlow Condensed",sans-serif;
     color:var(--accent)}
   .hud-msg{color:var(--ink-soft);font-weight:500}
+  .hud-msg[hidden]{display:none}
   .hud-msg.hit{color:var(--gain);border-color:var(--gain)}
   .pad{align-self:flex-end;display:flex;flex-direction:column;align-items:center;gap:6px;
     pointer-events:auto;opacity:.92}
@@ -185,16 +199,78 @@
   .pad button{width:46px;height:40px;border-radius:9px;border:1px solid var(--line);
     background:var(--surface);color:var(--ink-soft);font-size:14px;box-shadow:var(--shadow);
     touch-action:none;user-select:none}
-  .pad button:active,.pad button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .pad button:active,.pad button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   @media (hover:hover) and (pointer:fine){ .pad{display:none} }
+  /* satellite mode: imagery carries the ground; drawn layers become labels and outlines */
+  #sat{display:none}
+  body.sat #sat{display:inline}
+  body.sat .campus,body.sat .greenspace,body.sat .road-case,body.sat .road-fill,
+  body.sat .bldg:not(.keyfoot){display:none}
+  body.sat .keyfoot{fill-opacity:.18;stroke-width:2.2}
+  body.sat .rdlabel,body.sat .bldglabel,body.sat .scalet{fill:#fff;stroke:rgba(22,17,12,.78);
+    stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+  body.sat .scaleb{stroke:#fff}
+  body.sat .ic .solid{fill:#fff;opacity:1} body.sat .ic .line{stroke:#fff;opacity:1}
+  body.sat .ic{filter:drop-shadow(0 0 1.5px rgba(0,0,0,.9))}
+  body.sat .statichud path{fill:#fff}
+  .mapframe{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+  body.fullmap .mapframe{width:100%;height:100%}
+  .satcredit{position:absolute;right:6px;bottom:5px;font:500 9.5px Barlow,sans-serif;
+    color:#fff;background:rgba(22,17,12,.55);padding:2px 6px;border-radius:4px;display:none}
+  body.sat .satcredit{display:block}
   body.driving .statichud{display:none}
+  /* full screen: the map panel covers the window; the current stop floats in a card */
+  .fscard{display:none}
+  body.fullmap{overflow:hidden}
+  body.fullmap #mapPanel{position:fixed;inset:0;z-index:60;border-radius:0;border:0;
+    background:#15120E;display:flex;flex-direction:column}
+  body.fullmap #mapPanel>.panel-hd,body.fullmap .lmkey,body.fullmap .offband,body.fullmap .legend{display:none}
+  body.fullmap .mapbox{flex:1;min-height:0;padding:0}
+  body.fullmap .mapsvg{width:100%;height:100%;border:0;border-radius:0;background:#15120E}
+  body.fullmap .mapbox{display:flex;gap:14px;padding:14px}
+  body.fullmap .mapframe{flex:1;min-width:0}
+  body.fullmap .fscard{display:flex;flex-direction:column;flex:none;width:380px;max-height:100%;
+    align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 10px 40px rgba(0,0,0,.45)}
+  @media (max-width:760px){
+    body.fullmap .mapbox{flex-direction:column;padding:0;gap:0}
+    body.fullmap .mapframe{flex:none;width:100%;height:auto}
+    body.fullmap .mapsvg{height:auto}
+    body.fullmap .fscard{flex:1;min-height:0;width:auto;border-radius:0;border-width:1px 0 0}
+    body.fullmap .fscard.min{flex:none}
+  }
+  .fsbar{display:flex;gap:6px;padding:9px;border-bottom:1px solid var(--line)}
+  .fsbar button{border:1px solid var(--line);background:var(--surface);border-radius:7px;
+    padding:6px 11px;font-size:13px;font-weight:600;color:var(--ink)}
+  .fsbar button:hover{border-color:var(--accent);color:var(--accent)}
+  .fsbar .fsmin{margin-left:auto;color:var(--ink-soft)}
+  .fsbody{overflow:auto;padding:13px 15px}
+  .fsbody .stoptitle{font-size:23px}
+  .fsbody .point{font-size:15px}
+  .fshd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .fshd .chip{margin-left:auto}
+  .fscard.min .fsbody{display:none}
+  body.fullmap .fscard.min{width:auto}
+  body.fullmap.driving .hud{top:14px;left:14px}
   body.driving .mapsvg{cursor:grab}
 </style>
-    <section class="panel" aria-label="Street map of the Seattle Center">
+    <section class="panel" id="mapPanel" aria-label="Map of the Seattle Center">
       <div class="panel-hd"><h2>Seattle Center &mdash; the fairgrounds today</h2></div>
       <div class="mapbox">
+        <div class="mapframe">
         <svg class="mapsvg" id="map" role="img"
           aria-label="Projected street map of the Seattle Center campus showing the fair's buildings and six numbered stops"></svg>
+        <div class="satcredit">Imagery &copy; Esri, Maxar, Earthstar Geographics</div>
+        </div>
+        <div class="fscard" id="fsCard">
+          <div class="fsbar">
+            <button id="fsPrev" aria-label="Previous">&larr; Back</button>
+            <button id="fsNext" aria-label="Next">Next &rarr;</button>
+            <button id="fsCardBtn" class="fsmin" aria-label="Hide or show this card">Hide card</button>
+          </div>
+          <div class="fsbody" id="fsBody"></div>
+        </div>
+
         <div class="hud" id="hud" hidden>
           <div class="hud-top">
             <span class="hud-count" id="hudCount">0 / 4 stops found</span>
@@ -213,12 +289,12 @@
 
       <div class="lmkey" id="lmkey"></div>
       <div class="offband">
-        <div class="cap">Not on the campus &mdash; the costs the map can't show you</div>
+        <div class="cap">Stops 5 and 6 aren't places on the map &mdash; click to open them</div>
         <div class="offrow">
           <button class="offbtn" data-num="5"><span class="dot">5</span>
-            <span><span class="t">The Boeing Bust</span><br><span class="s">City-wide, 1971</span></span></button>
+            <span><span class="t">The Boeing bust</span><br><span class="s">Seattle, 1967 to 1971</span></span></button>
           <button class="offbtn" data-num="6"><span class="dot">6</span>
-            <span><span class="t">The fair's balance sheet</span><br><span class="s">Century 21 Exposition, Inc.</span></span></button>
+            <span><span class="t">Debt after the fair</span><br><span class="s">Century 21 Center, Inc., 1963 to 1975</span></span></button>
         </div>
       </div>
       <div class="legend">
@@ -231,62 +307,88 @@
 
 <style>
   .stopnum{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+    color:var(--ink-soft)}
   .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;
-    font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    font-size:11.5px;font-weight:700;
     font-family:"Barlow Condensed",sans-serif;margin-left:auto}
   .chip.gain{background:var(--gain-bg);color:var(--gain)}
-  .chip.flat{background:var(--flat-bg);color:var(--flat)}
+  .chip.flat{background:var(--flat-bg);color:var(--flat-ink)}
   .chip.loss{background:var(--loss-bg);color:var(--loss)}
   .chip.none{background:var(--sunk);color:var(--ink-soft)}
+  .chip[hidden]{display:none}
   .chip i{width:9px;height:9px;border-radius:50%;background:currentColor;font-style:normal}
   .stopbody{padding:15px}
-  .stoptitle{font-family:"DM Serif Display",Georgia,serif;font-size:27px;line-height:1.12;margin-bottom:3px}
+  .stoptitle{font-family:Barlow,sans-serif;font-weight:700;font-size:27px;line-height:1.12;margin-bottom:3px}
+  .stoptitle + :not(.stopsub){margin-top:12px}
   .stopsub{font-size:13.5px;color:var(--ink-soft);margin:0 0 14px}
-  .point{font-size:16.5px;line-height:1.5;margin:0 0 15px;padding-left:13px;border-left:3px solid var(--accent)}
+  .point{font-size:17.5px;line-height:1.5;margin:0 0 15px;max-width:62ch}
   .figure{margin:0 0 15px}
   .compare{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;
     background:var(--sunk);border:1px solid var(--line);user-select:none}
   .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .compare .nowimg{clip-path:inset(0 0 0 var(--split,50%))}
   .compare .tag{position:absolute;bottom:8px;font-family:"Barlow Condensed",sans-serif;font-size:11px;
-    font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;
-    background:rgba(16,22,34,.72);padding:2px 8px;border-radius:4px}
+    font-weight:700;color:#fff;
+    background:rgba(22,17,12,.72);padding:2px 8px;border-radius:4px}
   .compare .tag.l{left:8px} .compare .tag.r{right:8px}
   .compare .handle{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:var(--split,50%);
-    box-shadow:0 0 0 1px rgba(16,22,34,.3);pointer-events:none}
+    box-shadow:0 0 0 1px rgba(22,17,12,.3);pointer-events:none}
   .compare .handle::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;
-    transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(16,22,34,.4)}
+    transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(22,17,12,.4)}
   .slider{width:100%;margin-top:8px;accent-color:var(--accent)}
   .slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media (max-width:430px){ .slots{grid-template-columns:1fr} }
   .slot{border:1.5px dashed var(--line);border-radius:10px;background:var(--sunk);
     padding:12px;min-height:132px;display:flex;flex-direction:column;gap:6px}
   .slot .yr{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:12px;
-    letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+    color:var(--gold)}
   .slot .brief{font-size:12.5px;color:var(--ink-soft);line-height:1.35;flex:1}
-  .slot label{font-size:11.5px;font-weight:600;color:var(--accent);cursor:pointer;
-    border:1px solid var(--line);border-radius:6px;padding:4px 9px;text-align:center;background:var(--surface)}
-  .slot label:hover{border-color:var(--accent)}
-  .slot input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .slot.full{border-style:solid;padding:8px}
+  .slot.full img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+  .pbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font:600 13px Barlow,sans-serif;color:var(--accent);cursor:pointer;min-height:36px;
+    border:1px solid var(--line);border-radius:7px;padding:5px 11px;background:var(--surface)}
+  .pbtn:hover{border-color:var(--accent)}
+  .pbtn:focus-within{outline:2.5px solid var(--accent);outline-offset:2px}
+  .pbtn input[type=file]{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}
+  .ptools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+  .ptools span{margin-left:4px}
+  .figure figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:6px}
+  .pmsg{font-size:13px;color:var(--loss);margin:6px 0 0}
   .srcline{font-size:13px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:11px;margin-top:2px}
   .srcline b{font-family:"Barlow Condensed",sans-serif;font-size:11.5px;letter-spacing:.09em;
-    text-transform:uppercase;color:var(--ink);display:block;margin-bottom:3px}
+    color:var(--ink);display:block;margin-bottom:3px}
   .gap{background:var(--loss-bg);color:var(--loss);font-weight:600;border-radius:5px;padding:1px 6px}
   .script{margin-top:13px;padding:13px;border-radius:9px;background:var(--sunk);
     border:1px solid var(--line);font-size:15px;line-height:1.55}
   .script .cap{font-family:"Barlow Condensed",sans-serif;font-size:11.5px;font-weight:700;
-    letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+    color:var(--ink-soft);margin-bottom:6px}
   .script[hidden]{display:none}
   .tally{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:0 0 15px}
   .tcard{border:1px solid var(--line);border-radius:10px;padding:11px;text-align:center;background:var(--sunk)}
-  .tcard .n{font-family:"DM Serif Display",Georgia,serif;font-size:32px;line-height:1}
+  .tcard .n{font-family:Barlow,sans-serif;font-weight:700;font-size:32px;line-height:1}
   .tcard .k{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:700;
-    letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px}
-  .thesis{font-family:"DM Serif Display",Georgia,serif;font-size:21px;line-height:1.3;margin:0 0 13px;
-    padding:13px;border-radius:10px;background:var(--sunk);border-left:4px solid var(--gold)}
-  .vlist{margin:0 0 14px;padding-left:18px;font-size:15px;line-height:1.55}
-  .vlist li{margin-bottom:6px}
+    color:var(--ink-soft);margin-top:3px}
+  .thesis{font-family:Barlow,sans-serif;font-weight:600;font-size:21px;line-height:1.3;margin:0 0 13px;
+    padding:14px 16px;border-radius:10px;background:var(--sunk)}
+  .vlist{margin:0 0 14px;font-size:15px;line-height:1.55}
+  .vlist p{margin:0 0 10px}
+  .facts{margin:0 0 14px;padding-left:18px;font-size:15px;line-height:1.55}
+  .facts li{margin-bottom:6px}
+  .why{font-size:15px;line-height:1.5;margin:0 0 14px;padding:10px 12px;border-radius:9px;background:var(--sunk)}
+  .steps{margin:0 0 14px;padding-left:20px;font-size:15px;line-height:1.55}
+  .steps li{margin-bottom:7px}
+  .plain{margin:0 0 14px;padding-left:18px;font-size:15px;line-height:1.55}
+  .plain li{margin-bottom:5px}
+  .facts,.plain{list-style:none;padding-left:18px}
+  .facts li,.plain li{position:relative}
+  .facts li::before,.plain li::before{content:"\2013";position:absolute;left:-18px;color:var(--ink-soft)}
+  .subhd{font-family:Barlow,sans-serif;font-size:15px;font-weight:700;letter-spacing:0;
+    margin:16px 0 7px;color:var(--ink)}
+  .keylist{list-style:none;margin:0 0 12px;padding:0;font-size:15px;display:grid;gap:6px}
+  .keylist li{display:flex;gap:9px;align-items:center}
+  .keylist i{width:13px;height:13px;border-radius:50%;flex:none}
+  kbd{font:inherit;font-weight:600;border:0;padding:0;background:none;color:inherit}
 </style>
     <section class="panel" aria-live="polite">
       <div class="panel-hd">
@@ -299,49 +401,75 @@
 
 <style>
   .bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);
-    border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(26,35,53,.09);z-index:20}
+    border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(43,33,24,.09);z-index:20}
   .barin{max-width:1540px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .dots{display:flex;gap:5px;flex-wrap:wrap}
   .dots button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);
     font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:13px;color:var(--ink-soft);padding:0}
   .dots button:hover{border-color:var(--accent);color:var(--accent)}
-  .dots button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .dots button[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .dots button.wide{width:auto;padding:0 10px}
   .clocks{margin-left:auto;display:flex;align-items:center;gap:22px}
   .clock{text-align:right;line-height:1.05}
   .clock .v{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:23px;font-variant-numeric:tabular-nums}
   .clock .k{font-family:"Barlow Condensed",sans-serif;font-size:10px;font-weight:600;
-    letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
-  .clock.warn .v{color:var(--flat)} .clock.over .v{color:var(--loss)}
+    color:var(--ink-soft)}
+  .clock.warn .v{color:var(--flat-ink)} .clock.over .v{color:var(--loss)}
   .nav{display:flex;gap:6px}
   .nav button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 13px;
     font-size:13px;font-weight:600}
   .nav button:hover{border-color:var(--accent);color:var(--accent)}
-  .nav button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  .nav button.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .nav button:disabled{opacity:.4;cursor:default}
+  .hint{margin-left:auto;font-size:12.5px;color:var(--ink-soft)}
+  @media (max-width:760px){ .hint{display:none} }
   @media (max-width:640px){ .barin{padding:8px 14px;gap:9px} .clock .v{font-size:19px} }
 </style>
   <div class="bar"><div class="barin">
     <div class="dots" id="dots"></div>
     <div class="nav">
-      <button id="prevBtn" title="Left arrow">&larr;</button>
-      <button id="nextBtn" title="Right arrow">&rarr;</button>
-      <button id="playBtn" class="go" title="Spacebar">Start</button>
+      <button id="prevBtn" title="Left arrow key">&larr; Back</button>
+      <button id="nextBtn" class="go" title="Right arrow key">Next &rarr;</button>
     </div>
-    <div class="clocks">
-      <div class="clock" id="stopClock"><div class="v">0:45</div><div class="k">this stop</div></div>
-      <div class="clock" id="totalClock"><div class="v">0:00</div><div class="k">of 5:40</div></div>
-    </div>
+    <div class="hint">Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move, <kbd>D</kbd> drive, <kbd>F</kbd> full screen</div>
   </div></div>
 </div>
 
+<style>
+  /* labels in sentence case: regular-width face, readable size */
+  .panel-hd h2,.stopnum,.offband .cap,.tcard .k,.slot .yr,.chip,.lmcard .mk,.hud-count{
+    font-family:Barlow,sans-serif;letter-spacing:0}
+  .panel-hd h2,.stopnum{font-size:14px;font-weight:600;color:var(--ink-soft)}
+  .offband .cap{font-size:13.5px;font-weight:600}
+  .tcard .k{font-size:13px;font-weight:500;margin-top:5px}
+  .slot .yr{font-size:13.5px;font-weight:700}
+  .chip{font-size:12.5px;font-weight:600}
+  .lmcard .mk{font-size:12px;font-weight:600}
+  .hud-count{font-size:13px;font-weight:700}
+</style>
 <script>
 /* ============================================================
-   PHOTOS — paste a URL or a data: URI between the quotes.
-   then = the 1962 archival photo.  now = your photo from the same angle.
+   PHOTOS — a 1962 photo and a photo from today for each stop.
+   Two ways to add them:
+   1. In the page: open a stop and click "Add 1962 photo" / "Add today's photo".
+      Saved in this browser only.
+   2. Permanently, for everyone who opens the map: put the files in a folder
+      called "photos" next to index.html, named like this:
+        photos/needle-then.jpg     photos/needle-now.jpg
+        photos/monorail-then.jpg   photos/monorail-now.jpg
+        photos/science-then.jpg    photos/science-now.jpg
+        photos/arena-then.jpg      photos/arena-now.jpg
+        photos/boeing-then.jpg     photos/boeing-now.jpg
+        photos/ledger-then.jpg     photos/ledger-now.jpg
    ============================================================ */
-const PHOTOS = {
-  needle:{then:"",now:""}, monorail:{then:"",now:""}, science:{then:"",now:""},
-  arena:{then:"",now:""},  boeing:{then:"",now:""},   ledger:{then:"",now:""}
+const PHOTO_STOPS = ["needle","monorail","science","arena","boeing","ledger"];
+const PHOTO_HINT = {
+  needle:   { then:"The Space Needle during the fair", now:"The Space Needle today" },
+  monorail: { then:"The Monorail during the fair",     now:"The Monorail today" },
+  science:  { then:"The U.S. Science Pavilion, 1962",  now:"Pacific Science Center today" },
+  arena:    { then:"The Coliseum, 1962",               now:"Climate Pledge Arena today" },
+  boeing:   { then:"Boeing or Seattle, 1962",          now:"Boeing or Seattle today" },
+  ledger:   { then:"The fairgrounds, 1962",            now:"Seattle Center today" }
 };
 
 /* ---------- geography: real coordinates, Web Mercator ---------- */
@@ -356,9 +484,9 @@ const VIEW = { w:-122.3596, e:-122.3444, s:47.6172, n:47.6266 };
 
 const LANDMARK = {
   needle:   { lat:47.6205, lon:-122.3493, label:"Space Needle" },
-  monorail: { lat:47.6214, lon:-122.3486, label:"Monorail station" },
+  monorail: { lat:47.6214, lon:-122.3486, label:"Monorail station", above:true },
   science:  { lat:47.6199, lon:-122.3508, label:"Pacific Science Center" },
-  arena:    { lat:47.6221, lon:-122.3540, label:"Climate Pledge Arena" }
+  arena:    { lat:47.6221, lon:-122.3540, label:"Coliseum (Climate Pledge Arena)", zone:40 }  /* ring must be wider than the arena roof, or the car can never reach it */
 };
 const OTHER_BLDG = [
   { lat:47.6215, lon:-122.3513, w:.00090, h:.00052, label:"Armory" },
@@ -416,6 +544,27 @@ function icon(kind, scale){
   return g;
 }
 
+/* ---------- satellite imagery: Esri World Imagery tiles, same Web Mercator projection ---------- */
+const SAT = { z:18,
+  url:(z,x,y)=>`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}` };
+const tileX = (lon,z) => Math.floor((lon+180)/360*2**z);
+const tileY = (lat,z) => { const r=lat*Math.PI/180;
+  return Math.floor((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*2**z); };
+const tileLon = (x,z) => x/2**z*360-180;
+const tileLat = (y,z) => Math.atan(Math.sinh(Math.PI*(1-2*y/2**z)))*180/Math.PI;
+function satLayer(){
+  const g = el("g",{id:"sat","aria-hidden":"true"}), z = SAT.z;
+  for(let tx=tileX(VIEW.w,z); tx<=tileX(VIEW.e,z); tx++)
+    for(let ty=tileY(VIEW.n,z); ty<=tileY(VIEW.s,z); ty++){
+      const x=X(tileLon(tx,z)), y=Y(tileLat(ty,z));
+      /* +0.4 overlap hides hairline seams between tiles */
+      g.appendChild(el("image",{href:SAT.url(z,tx,ty), x, y,
+        width:X(tileLon(tx+1,z))-x+.4, height:Y(tileLat(ty+1,z))-y+.4,
+        preserveAspectRatio:"none"}));
+    }
+  return g;
+}
+
 const BUILDINGS = [], ROADSEGS = [];
 
 function drawMap(){
@@ -425,6 +574,7 @@ function drawMap(){
   const svg = el("g",{id:"world"});     /* everything below lands in the world group */
   root.appendChild(svg);
   BUILDINGS.length = 0; ROADSEGS.length = 0;
+  svg.appendChild(satLayer());
   const gRoadCase = el("g"), gRoadFill = el("g"), gLabel = el("g");
 
   /* campus superblock: the fair erased the grid inside it */
@@ -498,7 +648,7 @@ function drawMap(){
   const mono = "M " + MONORAIL.map(p=>`${X(p[1]).toFixed(1)} ${Y(p[0]).toFixed(1)}`).join(" L ");
   svg.appendChild(el("path",{class:"monorail", d:mono}));
   const mt = el("text",{class:"rdlabel", x:X(-122.3455), y:Y(47.6181),
-    fill:"var(--flat)", "text-anchor":"end"});
+    fill:"var(--flat-ink)", "text-anchor":"end"});
   mt.textContent = "Monorail — 1 mile to Westlake ↓";
   svg.appendChild(mt);
 
@@ -517,7 +667,7 @@ function drawMap(){
   const gZ = el("g",{id:"zones"});
   STOPS.forEach((s,i)=>{
     const lm = LANDMARK[s.id]; if(!lm) return;
-    gZ.appendChild(el("circle",{class:"zone","data-i":i,cx:X(lm.lon),cy:Y(lm.lat),r:ZONE_R}));
+    gZ.appendChild(el("circle",{class:"zone","data-i":i,cx:X(lm.lon),cy:Y(lm.lat),r:lm.zone||ZONE_R}));
   });
   svg.appendChild(gZ);
 
@@ -525,7 +675,7 @@ function drawMap(){
   const gP = el("g");
   STOPS.forEach((s,i)=>{
     const lm = LANDMARK[s.id]; if(!lm) return;
-    const g = el("g",{class:"pin", "data-i":i, tabindex:"0", role:"button",
+    const g = el("g",{class:`pin ${s.marker}`, "data-i":i, tabindex:"0", role:"button",
       "aria-label":`${s.num}, ${lm.label}`});
     const cx = X(lm.lon), cy = Y(lm.lat);
     const col = `var(--${s.marker})`;
@@ -536,9 +686,9 @@ function drawMap(){
     g.appendChild(ico);
     /* numbered badge, bottom-right of the drawing */
     g.appendChild(el("circle",{class:"disc",cx:cx+13,cy:cy+8,r:11,fill:col}));
-    const n = el("text",{class:"num",x:cx+13,y:cy+12.5}); n.textContent = i;
+    const n = el("text",{class:"num",x:cx+13,y:cy+12.5}); n.textContent = s.badge;
     /* label pill */
-    const w = lm.label.length*6.1 + 14, ly = cy + 26;
+    const w = lm.label.length*6.1 + 14, ly = lm.above ? cy - 46 : cy + 26;
     g.appendChild(el("rect",{class:"pill",x:cx-w/2,y:ly-1,width:w,height:16,rx:8}));
     const c = el("text",{class:"cap",x:cx,y:ly+11.5}); c.textContent = lm.label;
     g.append(n,c); gP.appendChild(g);
@@ -564,108 +714,223 @@ function drawMap(){
 
 /* ---------------- content ---------------- */
 const STOPS = [
-  { id:"intro", num:"Opening", secs:45, marker:null,
-    title:"Six months in 1962",
-    sub:"Research question and how to read the markers",
-    point:"City councilman Al Rochester proposed this fair in 1955 to win back the shoppers downtown Seattle had lost to the suburban malls. Seattle voters approved a $7.5 million bond 187,053 to 63,752, the state matched it with another $7.5 million, and then Sputnik turned a regional recovery project into America's Space Age World's Fair.",
-    source:"Stein, <i>HistoryLink.org</i>, 2000 &mdash; the 1955 proposal, the bonds, Sputnik, and the local, state and federal funding.",
-    script:"“Everything you are about to see on this map was built for a six-month event. Look at the street grid: Thomas, Harrison and Republican all stop at the edge of this campus and pick up again on the other side. The fair took six city blocks out of Seattle and they never came back. My question is what that event actually did to Seattle's economy over the next sixty years. Every stop gets a marker: green means significant economic gain, yellow means little to none, red means debt or loss instead.”" },
+  { id:"intro", num:"Start here", dot:"Start", marker:null, howto:true,
+    title:"How to play",
+    sub:"An interactive map of the 1962 Seattle World's Fair and what it did to Seattle's economy" },
 
-  { id:"needle", num:"Stop 1", secs:40, marker:"gain",
+  { id:"why", num:"Background, 1950s", dot:"1950s", marker:null,
+    title:"Why Seattle Wanted the Fair in the First Place",
+    sub:"",
+    point:"By the mid-1950s, Seattle was looking for ways to grow and change its reputation as a quiet, remote city. After World War II, highways and affordable housing were pulling families out to new suburbs, and the city's civic buildings north of downtown, an armory, an arena and an auditorium, were aging and leaving Seattle behind. Civic leaders and businessmen saw a chance to turn the area into something modern and get Seattle recognized.",
+    facts:[
+      "It began in 1955 as a plan to mark the 50th anniversary of the 1909 Alaska-Yukon-Pacific Exposition, and grew into the 1962 Century 21 Exposition: a project to leave the old civic center behind and show Seattle as a city looking forward to the Space Age.",
+      "The idea came from City Councilman Al Rochester. At fourteen, he ran a bread-slicing machine at the 1909 Alaska-Yukon-Pacific Exposition and never forgot the crowds it drew.",
+      "In 1955 he proposed a new fair to celebrate that fair's 50th anniversary.",
+      "The state legislature gave only a $5,000 commission to study the idea.",
+      "Seattle voters approved a $7.5 million Civic Center bond, 187,053 to 63,752.",
+      "The state matched it with another $7.5 million, paid for by higher corporate fees.",
+      "Taxpayers were betting $15 million that a city far from the nation's population centers could get people to visit."
+    ] },
+
+  { id:"sputnik", num:"Background, 1957", dot:"1957", marker:null,
+    title:"Sputnik changes the fair",
+    sub:"October 4, 1957",
+    point:"The Soviet Union launched Sputnik, the first artificial satellite. Americans worried they were falling behind in science, and Seattle's anniversary fair became a question of national pride.",
+    facts:[
+      "Senators Warren Magnuson and Henry Jackson persuaded Congress to pay for a science exhibit. The national government set aside $10 million for it.",
+      "Organizers dropped the original name, \"Festival of the West,\" and renamed the event the Century 21 Exposition, with science and the future as its theme.",
+      "Without Sputnik, Seattle probably would have held only a small local celebration. Because of it, the fair drew federal money, national news coverage and visitors from across the country.",
+      "Each event built on the one before it: Rochester's childhood became the basis of the fair, and the Cold War gave the fair its recognition and size."
+    ] },
+
+  { id:"fair", num:"The fair, 1962", dot:"1962", marker:null,
+    title:"The Fair has Opened Now",
+    sub:"April 21 to October 21, 1962",
+    point:"The fair opened on April 21, 1962, with 35 foreign governments taking part. Visitors rode the Monorail from downtown, took an elevator to the top of the Space Needle, and walked through the United States Science Pavilion's displays of the latest American technology. Elvis Presley even filmed a movie on the grounds.",
+    facts:[
+      "The jets on display matched Seattle's economy, which depended heavily on Boeing and the aerospace boom.",
+      "When the fair closed on October 21, 9.6 million people had attended.",
+      "The fair earned a profit of about $1 million after everything was accounted for."
+    ] },
+
+  { id:"needle", num:"Stop 1", badge:1, marker:"gain",
     title:"The Space Needle",
-    sub:"47.6205° N, 122.3493° W — privately financed, built to be temporary",
-    point:"Built for six months, it became the thing Seattle is recognized by &mdash; and it kept attracting renovation investment for decades after the fair closed.",
-    thenBrief:"The Space Needle under construction or newly finished in 1962, with the fairgrounds around it.",
-    nowBrief:"Same angle today: the Needle inside the modern Seattle Center, downtown skyline behind it.",
-    source:"Berger, <i>Bureau International des Expositions</i>, 2017 (reuse and renovation) &middot; Seattle Center economic impact reporting, 2016 &mdash; 12 million visits, $1.864 billion in business, 18,621 jobs. Both sources have a stake in the answer.",
-    script:"“This was supposed to be temporary. The Needle was privately financed and built for a six-month event, and the people who paid for it expected to make their money back in those six months. Instead it became the thing Seattle is recognized by. Berger — and here is where I have to be careful, because Berger is the Space Needle's own consulting historian writing for the organization that promotes world's fairs — shows that the structure kept attracting renovation investment decades later, and Cipalla's attendance figures for the Seattle Center back up that the visitors kept coming: 12 million visits in 2016. I have to flag that one too, because the economic impact number comes from Seattle Center measuring its own worth. But both of my interested sources point the same direction, and so does something neither of them controls — voters kept paying to keep this site open. That is why it gets a green marker. It is the clearest case of the pattern I am arguing for in this whole project — the fair's real economic effect was not the fair. It was the buildings.”" },
+    sub:"Built for the fair, still standing",
+    point:"During the fair, visitors took an elevator to the top. Afterward, Seattle kept it instead of tearing it down. What changed was its purpose: a building meant to sell a vision of the future became a symbol of the city.",
+    facts:[
+      "The Needle is part of Seattle Center, the old fairgrounds. In 2016, Seattle Center drew more than 12 million visits a year.",
+      "That year it generated about $1.864 billion in business and 18,621 jobs in the region."
+    ],
+    why:"It is one of the permanent fair buildings that kept bringing visitors and money into Seattle long after 1962." },
 
-  { id:"monorail", num:"Stop 2", secs:35, marker:"flat",
+  { id:"monorail", num:"Stop 2", badge:2, marker:"flat",
     title:"The Monorail",
-    sub:"8 million riders, then the ridership it was built for ended",
-    point:"Follow the yellow line off the bottom of the map. That is the whole system &mdash; about a mile, from here to Westlake. The same structure doing a completely different economic job.",
-    thenBrief:"The Monorail running above the crowds in 1962.",
-    nowBrief:"The same stretch of track today, running its roughly one-mile line.",
-    source:"Cipalla, <i>HistoryLink.org</i>, 2022 &mdash; 8 million riders during the fair, and the later sale to the city.",
-    script:"“The Monorail carried 8 million riders in six months — a success by any measure of a fair attraction. Then the fair ended and the ridership it was built for ended with it, and it was eventually sold to the city. Look at the line on the map: the track is still there and still running, but it goes about a mile and then it stops. It was built to move people around an exposition, not around a city. This is the same structure doing a completely different economic job, which is why it is yellow and not green: the fair left Seattle an asset, but not every asset it left turned into money.”" },
+    sub:"From downtown to the fairgrounds",
+    point:"During the fair, visitors rode the Monorail from downtown to the grounds. The orange line on the map shows its route toward downtown.",
+    facts:[
+      "In 1965, the City of Seattle bought the Monorail.",
+      "Like the other fair structures, it was kept instead of torn down."
+    ],
+    why:"The structure lasted, but the city had to spend money to buy it, and there is no figure here for what it earns on its own." },
 
-  { id:"science", num:"Stop 3", secs:35, marker:"gain",
+  { id:"science", num:"Stop 3", badge:3, marker:"gain",
     title:"Pacific Science Center",
-    sub:"The United States Science Pavilion",
-    point:"The pavilion the federal government built to answer Sputnik did not close with the fair. It converted straight into a permanent public institution on the same ground.",
-    thenBrief:"The U.S. Science Pavilion and its arches during the fair in 1962.",
-    nowBrief:"The arches and the pools today, from the same position.",
-    source:"Reopened as the Pacific Science Center on 22 October 1962, one day after the fair closed. <span class='gap'>Still needs a figure</span> for what the Science Center earns or costs today.",
-    script:"“This was the United States Science Pavilion, the federal government's answer to Sputnik, and it is the clearest case of the fair's Space Age identity being paid for with public money. What matters for my question is what happened in October 1962: it did not close. It reopened as the Pacific Science Center on October 22nd, one day after the fair closed, and it has been operating on this spot ever since. One day of downtime between a world's fair exhibit and a permanent public institution. Green marker.”" },
+    sub:"Built as the United States Science Pavilion",
+    point:"This was the science exhibit Congress paid for after Sputnik. During the fair, its exhibits showed off the latest American technology.",
+    facts:[
+      "The national government set aside $10 million for the science exhibit.",
+      "It reopened as the Pacific Science Center on October 22, 1962, just one day after the fair ended."
+    ],
+    why:"It went from a fair exhibit to a permanent home for science with only one day in between." },
 
-  { id:"arena", num:"Stop 4", secs:35, marker:"gain",
-    title:"Coliseum to Climate Pledge Arena",
-    sub:"Washington State Coliseum, 1962",
-    point:"The longest-running reuse on the campus. The 1962 roof is still the roof &mdash; a brand new arena was built underneath it.",
-    thenBrief:"The Washington State Coliseum during the fair, 1962.",
-    nowBrief:"Climate Pledge Arena today from the same angle, with that same roofline.",
-    source:"Cipalla, <i>HistoryLink.org</i>, 2022 &mdash; the Coliseum's history after the fair, the public levies, and the rebuild.",
-    script:"“This building has had three names and it is still the same building — the Washington State Coliseum, then the Seattle Center Coliseum and KeyArena, and now Climate Pledge Arena. Look at the roof in both photos: that roofline is from 1962. They built an entirely new arena underneath it. That is continuity and change in one image. It also makes the public-money point better than anything else on the campus, because Cipalla shows the site needed levies from voters for years before it got here. Green marker — but green that took sixty years and more public money to earn.”" },
+  { id:"arena", num:"Stop 4", badge:4, marker:"gain",
+    title:"The Coliseum",
+    sub:"Today the arena on this spot is Climate Pledge Arena",
+    point:"The Coliseum, along with the Opera House and the Space Needle, remained standing after the fair. These buildings, first meant to sell a vision of the future, became symbols and homes for sports, music, science and the arts.",
+    facts:[
+      "Instead of tearing down the fair's buildings, Seattle built permanent structures on the old civic center site and reused them."
+    ],
+    why:"It was kept and reused instead of torn down. That choice, not the six-month fair itself, is what had the lasting impact." },
 
-  { id:"boeing", num:"Stop 5", secs:40, marker:"loss",
-    title:"The Boeing Bust",
-    sub:"City-wide, 1971 — nine years after the fair",
-    point:"Boeing went from 100,800 employees in 1967 to 38,690 by April 1971. The fair was sold as the thing that would secure Seattle's economic future, and nine years later the city had the worst downturn in its modern history anyway.",
-    thenBrief:"Optional: the 1971 billboard, or a photo of the downturn. Archival.",
-    nowBrief:"Optional: leave this stop photo-free and let the empty map make the point.",
-    source:"Boeing employment: 100,800 in 1967 to 38,690 in April 1971. Two real estate agents put up the billboard near Sea-Tac asking the last person leaving Seattle to turn out the lights. <span class='gap'>Add your citation for these figures.</span>",
-    script:"“There is no pin for this one on the map, and that is the point. Boeing went from 100,800 employees in 1967 to 38,690 by April 1971, and two real estate agents put up a billboard near Sea-Tac asking the last person leaving Seattle to turn out the lights. The fair had been sold in 1955 as the thing that would pull the city's economy back and keep it there. Nine years after the fair closed, it did not. If the exposition had the economic power its planners claimed for it, 1971 should not have happened. Red marker — and the most important one on this map, because it is the limit on everything green I just showed you.”" },
+  { id:"boeing", num:"Stop 5", badge:5, marker:"loss",
+    title:"The Boeing bust",
+    sub:"Seattle, 1967 to 1971, not a place on the map",
+    point:"The industry the fair had celebrated collapsed. The space-age future the fair promised was breaking down.",
+    facts:[
+      "Boeing went from 100,800 employees in 1967 to 38,690 in April 1971.",
+      "Two real estate agents put up a billboard near Sea-Tac Airport asking the last person leaving Seattle to turn out the lights."
+    ],
+    why:"The fair celebrated the aerospace future, but it could not protect Seattle when that industry crashed." },
 
-  { id:"ledger", num:"Stop 6", secs:30, marker:"loss",
-    title:"What happened after the profit",
-    sub:"Century 21 Center, Inc., 1963 to 1966",
-    point:"The fair itself earned about $1 million. The non-profit set up to run the grounds afterward had lost $1 million by October 1963 and was $1 million in debt by January 1966, leaving the city to run the campus.",
-    thenBrief:"Optional: a document from the Dingwall papers, or the administration building.",
-    nowBrief:"Optional: no modern photo. There is nothing standing to photograph.",
-    source:"Century 21 Center, Inc. losses, 1963&ndash;66 &middot; voters rejected bond measures for the site in 1967 and 1970 and approved only $5.6 million for maintenance in 1975 &middot; Ewen C. Dingwall Papers, <i>Archives West</i>, UW Libraries Special Collections (what the fair's leadership claimed).",
-    script:"“One more red marker with nothing to photograph. The fair turned an operating profit, which almost no world's fair does, and that is the fact everybody repeats. But look at what happened next. The non-profit set up to run the grounds had lost a million dollars by October 1963 and was a million in debt by January 1966, and the city had to take the campus over. Voters then turned down bond measures in 1967 and again in 1970. Here is the thing I keep coming back to: the profit number came from the fair's own organizers, and the debt was recorded by the city. The best news about the fair comes from the people who ran it, which is why I trust the debt figures more than the profit.”" },
+  { id:"ledger", num:"Stop 6", badge:6, marker:"loss",
+    title:"Debt after the fair",
+    sub:"1963 to 1975, not a place on the map",
+    point:"The years after the fair became harder for Seattle, not easier. For several years, it seemed the fair had left the city expensive buildings and no way to pay for them.",
+    facts:[
+      "The city took control of the grounds on January 1, 1963, and created a non-profit, Century 21 Center, Inc., backed by a $2 million fundraising campaign among local businesses.",
+      "By October 1963, the group had already lost $1 million.",
+      "By January 1966 it was $1 million in debt, and the city had to run the campus itself.",
+      "Voters rejected bond measures for the site in 1967 and 1970, and approved only $5.6 million for maintenance in 1975."
+    ],
+    why:"The group created to run the grounds lost money and went into debt." },
 
-  { id:"verdict", num:"The answer", secs:60, marker:null, verdict:true,
-    title:"Green on the campus, red off it",
-    sub:"Comparing the gains against the costs",
-    point:"Every green marker is a building. Every red marker is something the fair promised and did not deliver.",
-    source:"All four references. The verdict rests on reading Berger and the Dingwall papers against Cipalla's figures.",
-    script:"“So look at where the colors are. Every green marker is a building — something physical that was built for 1962 and is still here earning. Every red marker is a promise: that the fair would secure the city's economy, and that it would pay for itself. The greens are on the campus and the reds are not, and that is not a coincidence. The fair's effect on Seattle's economy was real, but it was indirect and it was uneven. It did not work the way it was sold. What saved it was a decision made before it ever opened — build permanently, on one site, and reuse everything. The fair mattered less as an event than as a construction project.”" },
-
-  { id:"close", num:"Close", secs:20, marker:null,
-    title:"Seattle is still making this bet",
-    sub:"Then questions",
-    point:"Cities still spend heavily on big events expecting an economic boost. Seattle hosted World Cup matches in 2026 on the same argument city leaders made in 1955.",
-    source:"&mdash;",
-    script:"“One last thing. Seattle just hosted World Cup matches in 2026, and the argument for it was almost word for word the argument made in 1955: host the big event, get the economy back. If 1962 is any guide, the matches themselves will not be what matters in sixty years. What will matter is whatever gets built and whether anyone still uses it. Happy to take questions.”" }
+  { id:"verdict", num:"The answer", dot:"Answer", marker:null, verdict:true,
+    title:"What the fair actually did to Seattle's economy",
+    sub:"" }
 ];
 
 const MARKER_TXT = { gain:"Significant gain", flat:"Little to no gain", loss:"Debt or loss" };
-const TOTAL = STOPS.reduce((a,s)=>a+s.secs,0);
-let idx=0, remaining=STOPS[0].secs, elapsed=0, running=false, tick=null, showScript=false;
-const localPhotos = {};
+let idx=0;
 const $ = id => document.getElementById(id);
-const fmt = s => { const n=Math.abs(Math.round(s));
-  return (s<0?"-":"")+Math.floor(n/60)+":"+String(n%60).padStart(2,"0"); };
-const photo = (id,w) => (localPhotos[id]&&localPhotos[id][w]) || (PHOTOS[id]&&PHOTOS[id][w]) || "";
+/* photo store: a file in photos/ wins; otherwise a photo uploaded in this browser */
+const FILE_PHOTO = {}, LOCAL_KEY = (id,w) => `c21-photo-${id}-${w}`;
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+PHOTO_STOPS.forEach(id=>["then","now"].forEach(w=>{
+  const src = `photos/${id}-${w}.jpg`, im = new Image();
+  im.onload = ()=>{ FILE_PHOTO[id+w] = src; if(STOPS[idx].id===id) render(); };
+  im.src = src;
+}));
+const photo = (id,w) => FILE_PHOTO[id+w] || store.get(LOCAL_KEY(id,w)) || "";
+const isLocal = (id,w) => !FILE_PHOTO[id+w] && !!store.get(LOCAL_KEY(id,w));
 
+/* shrink to at most 1400px wide JPEG so it fits in browser storage */
+function shrink(file){
+  return new Promise((ok,fail)=>{
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = ()=>{
+      const k = Math.min(1, 1400/im.width), c = document.createElement("canvas");
+      c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg",.82));
+    };
+    im.onerror = ()=>{ URL.revokeObjectURL(url); fail(); };
+    im.src = url;
+  });
+}
+let photoMsg = "";
+
+function pickBtn(id,w,label){
+  return `<label class="pbtn">${label}<input type="file" accept="image/*" data-stop="${id}" data-which="${w}"></label>`;
+}
 function figureHTML(s){
-  if(!s.thenBrief) return "";
-  const t=photo(s.id,"then"), n=photo(s.id,"now");
-  if(t&&n) return `<figure class="figure">
-      <div class="compare" id="cmp" style="--split:50%">
+  if(!PHOTO_STOPS.includes(s.id)) return "";
+  const t=photo(s.id,"then"), n=photo(s.id,"now"), h=PHOTO_HINT[s.id];
+  const msg = photoMsg ? `<p class="pmsg">${photoMsg}</p>` : "";
+  const tools = w => isLocal(s.id,w)
+    ? `${pickBtn(s.id,w,"Replace")}<button class="pbtn" data-remove="${s.id}" data-which="${w}">Remove</button>` : "";
+  if(t && n) return `<figure class="figure">
+      <div class="compare" style="--split:50%">
         <img src="${t}" alt="${s.title} in 1962">
         <img class="nowimg" src="${n}" alt="${s.title} today">
         <span class="tag l">1962</span><span class="tag r">Today</span><div class="handle"></div>
       </div>
-      <input class="slider" type="range" min="0" max="100" value="50" id="split"
-        aria-label="Slide between 1962 and today"></figure>`;
-  const slot = (w,yr,brief) => `<div class="slot"><div class="yr">${yr}</div>
-      <div class="brief">${photo(s.id,w)?"Loaded for this session only. Send it to Claude to make it permanent.":brief}</div>
-      ${photo(s.id,w)?`<img src="${photo(s.id,w)}" alt="" style="width:100%;border-radius:6px;max-height:150px;object-fit:cover">`:""}
-      <label>Load photo<input type="file" accept="image/*" data-stop="${s.id}" data-which="${w}"></label></div>`;
+      <input class="slider" type="range" min="0" max="100" value="50"
+        aria-label="Drag to compare 1962 with today">
+      <figcaption>Drag the slider to compare 1962 with today.</figcaption>
+      ${msg}</figure>`;
+  const slot = (w,yr,src,hint) => src
+    ? `<div class="slot full"><div class="yr">${yr}</div><img src="${src}" alt="${s.title}, ${yr}">
+         <div class="ptools">${tools(w)}</div></div>`
+    : `<div class="slot"><div class="yr">${yr}</div><div class="brief">${hint}</div>
+         ${pickBtn(s.id,w, w==="then" ? "Add 1962 photo" : "Add today's photo")}</div>`;
   return `<figure class="figure"><div class="slots">
-      ${slot("then","1962",s.thenBrief)}${slot("now","Today",s.nowBrief)}</div></figure>`;
+      ${slot("then","1962",t,h.then)}${slot("now","Today",n,h.now)}</div>
+      <figcaption>Add both photos to get a before-and-after slider.</figcaption>${msg}</figure>`;
+}
+function wirePhotos(root){
+  root.querySelectorAll(".compare").forEach(cmp=>{
+    const sl = cmp.parentNode.querySelector(".slider");
+    sl.addEventListener("input", e=>cmp.style.setProperty("--split", e.target.value+"%"));
+  });
+  root.querySelectorAll('input[type=file]').forEach(inp=>inp.addEventListener("change", async e=>{
+    const f = e.target.files && e.target.files[0]; if(!f) return;
+    const {stop, which} = e.target.dataset;
+    try{
+      const data = await shrink(f);
+      photoMsg = store.set(LOCAL_KEY(stop,which), data) ? ""
+        : "This browser is out of space for photos. Put the files in the photos folder instead (see the top of index.html).";
+    }catch(err){ photoMsg = "That file couldn't be opened as a picture. Try a JPEG or PNG."; }
+    render(); photoMsg = "";
+  }));
+  root.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{
+    store.del(LOCAL_KEY(b.dataset.remove, b.dataset.which)); render(); }));
+}
+
+function howtoHTML(){
+  return `<p class="point">The question: What was the effect of the 1962 Seattle World's Fair on Seattle's economy, from 1962 to today?</p>
+    <ol class="steps">
+      <li>Read the story in order. Press the <kbd>→</kbd> arrow key or the Next button at the bottom of the screen. <kbd>←</kbd> or Back goes back. You can also jump to any part with the buttons along the bottom.</li>
+      <li>Start with the background. The 1950s, 1957 and 1962 parts explain why Seattle held the fair and what happened during it.</li>
+      <li>Visit the six stops. Stops 1 to 4 are real buildings on the map. Click a numbered pin on the map, or one of the cards under the map, to open it.</li>
+      <li>Stops 5 and 6 are not places. They happened across the whole city, so they have no pin. Open them with the red buttons under the map.</li>
+      <li>Finish with "Answer" to see what all six stops add up to.</li>
+    </ol>
+    <h4 class="subhd">What the marker colors mean</h4>
+    <ul class="keylist">
+      <li><i style="background:var(--gain)"></i><span>Green: significant economic gain for Seattle</span></li>
+      <li><i style="background:var(--flat)"></i><span>Yellow: little to no economic gain</span></li>
+      <li><i style="background:var(--loss)"></i><span>Red: debt or economic loss</span></li>
+    </ul>
+    <h4 class="subhd">Drive mode (the game)</h4>
+    <ol class="steps">
+      <li>Press <kbd>D</kbd> or click Drive mode at the top. A red car appears on Denny Way, south of the Space Needle.</li>
+      <li>Steer with the arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>: up to go forward, down to reverse, left and right to turn. On a phone or tablet, use the arrow pad on the map.</li>
+      <li>You drive faster on roads than off them, and you can't drive through buildings.</li>
+      <li>Drive into the ring around a pin to open that stop. The counter at the top of the map shows how many of the four you have found.</li>
+      <li>Press <kbd>Esc</kbd> or click Exit drive to stop driving.</li>
+    </ol>
+    <h4 class="subhd">Map controls</h4>
+    <ul class="plain">
+      <li>Full screen (<kbd>F</kbd>): the map fills your whole screen, with the current stop shown in a card. Press <kbd>F</kbd> or <kbd>Esc</kbd> to leave.</li>
+      <li>Satellite (<kbd>M</kbd>): switches between real satellite photos and a drawn street map.</li>
+      <li>Theme: switches between light and dark colors.</li>
+      <li>How to play: brings you back to this page at any time.</li>
+      <li>Photos: on each of the six stops, click Add 1962 photo and Add today's photo. Once both are in, drag the slider to compare then and now.</li>
+    </ul>`;
 }
 
 function verdictHTML(){
@@ -677,26 +942,37 @@ function verdictHTML(){
       <div class="tcard"><div class="n" style="color:var(--flat)">${f}</div><div class="k">Yellow</div></div>
       <div class="tcard"><div class="n" style="color:var(--loss)">${l}</div><div class="k">Red &mdash; neither on the map</div></div>
     </div>
-    <p class="thesis">The effect was real but indirect: the fair mattered less as an event than as a construction project.</p>
-    <ul class="vlist">
-      <li><b>Causation.</b> Malls drain downtown &rarr; a fair is proposed &rarr; the public funds it &rarr; Sputnik rebrands it &rarr; 9.6 million visitors &rarr; the buildings stay.</li>
-      <li><b>Continuity and change.</b> Same structures, new economic jobs &mdash; a 1962 roof over a 2021 arena.</li>
-      <li><b>Comparison.</b> Three greens on the campus against two reds that are nowhere on it.</li>
-      <li><b>Sourcing.</b> The sources that call it a success are the ones with a reason to.</li>
-    </ul>`;
+    <p class="thesis">The fair's effect on Seattle's economy was significant, but it was unexpected and different from what its planners intended.</p>
+    <div class="vlist">
+      <p>What it did not do. The organization created to run the fair and its grounds failed because of the debt it took on.</p>
+      <p>What lasted. The lasting impact came from the choice to build permanent structures on one site and keep using them. Over time, that decision mattered more than the fair itself.</p>
+      <p>What changed. The buildings stayed the same but their purpose changed: from selling a vision of the future to homes for sports, music, science and the arts.</p>
+      <p>Today. Seattle relied on Boeing, but it also ended up with a cultural and tourist center that lasted through Boeing's ups and downs and still brings visitors and money into Seattle.</p>
+    </div>`;
+}
+
+function stopHTML(s){
+  if(s.howto) return howtoHTML();
+  if(s.verdict) return verdictHTML();
+  return `<p class="point">${s.point}</p>${figureHTML(s)}
+    ${s.facts ? `<ul class="facts">${s.facts.map(f=>`<li>${f}</li>`).join("")}</ul>` : ""}
+    ${s.why ? `<p class="why">Why ${s.marker==="gain"?"green":s.marker==="flat"?"yellow":"red"}: ${s.why}</p>` : ""}`;
 }
 
 function render(){
   const s = STOPS[idx];
+  const chip = `<span class="chip ${s.marker||"none"}"><i></i>${s.marker?MARKER_TXT[s.marker]:"No marker"}</span>`;
   $("hdNum").textContent = s.num;
   $("hdChip").className = "chip " + (s.marker || "none");
-  $("hdChipTxt").textContent = s.marker ? MARKER_TXT[s.marker] : "No marker";
+  $("hdChip").hidden = !s.marker;
+  $("hdChipTxt").textContent = s.marker ? MARKER_TXT[s.marker] : "";
   $("stopBody").innerHTML = `<h3 class="stoptitle">${s.title}</h3>
-     <p class="stopsub">${s.sub}</p>
-     ${s.verdict ? verdictHTML() : `<p class="point">${s.point}</p>${figureHTML(s)}`}
-     <div class="srcline"><b>Source on the marker</b>${s.source}</div>
-     <div class="script" ${showScript?"":"hidden"}>
-       <div class="cap">My script &mdash; about ${s.secs} seconds</div>${s.script}</div>`;
+     ${s.sub?`<p class="stopsub">${s.sub}</p>`:""}${stopHTML(s)}`;
+  /* compact copy for the full-screen card */
+  $("fsBody").innerHTML = `<div class="fshd"><span class="stopnum">${s.num}</span>${s.marker?chip:""}</div>
+     <h3 class="stoptitle">${s.title}</h3>${s.sub?`<p class="stopsub">${s.sub}</p>`:""}${stopHTML(s)}`;
+  $("fsBody").scrollTop = 0;
+  $("stopBody").closest(".panel").scrollTop = 0;
 
   document.querySelectorAll(".pin").forEach(p=>p.classList.toggle("active", Number(p.dataset.i)===idx));
   document.querySelectorAll(".offbtn").forEach(b=>b.setAttribute("aria-current",
@@ -705,43 +981,19 @@ function render(){
     b.setAttribute("aria-current", i===idx ? "true":"false"));
   document.querySelectorAll(".lmcard").forEach(c=>
     c.setAttribute("aria-current", Number(c.dataset.i)===idx ? "true":"false"));
+  $("prevBtn").disabled = idx===0;
+  $("nextBtn").disabled = idx===STOPS.length-1;
+  $("nextBtn").textContent = idx===0 ? "Begin →" : "Next →";
 
-  const cmp = $("cmp");
-  if(cmp) $("split").addEventListener("input", e=>cmp.style.setProperty("--split", e.target.value+"%"));
-  $("stopBody").querySelectorAll('input[type=file]').forEach(inp=>{
-    inp.addEventListener("change", e=>{
-      const f = e.target.files && e.target.files[0]; if(!f) return;
-      const k = e.target.dataset.stop;
-      localPhotos[k] = localPhotos[k] || {};
-      localPhotos[k][e.target.dataset.which] = URL.createObjectURL(f);
-      render();
-    });
-  });
-  paintClocks();
+  wirePhotos($("stopBody")); wirePhotos($("fsBody"));
 }
 
-function go(i){ idx=Math.max(0,Math.min(STOPS.length-1,i)); remaining=STOPS[idx].secs; render(); }
-
-function paintClocks(){
-  const sc=$("stopClock"), tc=$("totalClock");
-  sc.querySelector(".v").textContent = fmt(remaining);
-  sc.className = "clock" + (remaining<0?" over":remaining<=10?" warn":"");
-  tc.querySelector(".v").textContent = fmt(elapsed);
-  tc.className = "clock" + (elapsed>TOTAL?" over":elapsed>TOTAL-40?" warn":"");
-  tc.querySelector(".k").textContent = "of " + fmt(TOTAL);
-}
-
-function setRunning(on){
-  running = on;
-  $("playBtn").textContent = on ? "Pause" : (elapsed ? "Resume" : "Start");
-  clearInterval(tick);
-  if(on) tick = setInterval(()=>{ remaining--; elapsed++; paintClocks(); },1000);
-}
+function go(i){ idx=Math.max(0,Math.min(STOPS.length-1,i)); render(); }
 
 STOPS.forEach((s,i)=>{
   const b=document.createElement("button");
-  b.textContent = i===0 ? "Open" : s.verdict ? "Answer" : s.id==="close" ? "Close" : String(i);
-  if(i===0||s.verdict||s.id==="close") b.classList.add("wide");
+  b.textContent = s.dot || String(s.badge);
+  if(s.dot) b.classList.add("wide");
   b.title = s.title;
   b.addEventListener("click",()=>go(i));
   $("dots").appendChild(b);
@@ -750,9 +1002,30 @@ document.querySelectorAll(".offbtn").forEach(b=>b.addEventListener("click",()=>
   go(STOPS.findIndex(s=>s.num==="Stop "+b.dataset.num))));
 $("prevBtn").addEventListener("click",()=>go(idx-1));
 $("nextBtn").addEventListener("click",()=>go(idx+1));
-$("playBtn").addEventListener("click",()=>setRunning(!running));
-$("scriptBtn").addEventListener("click",e=>{
-  showScript=!showScript; e.currentTarget.setAttribute("aria-pressed",String(showScript)); render(); });
+$("fsPrev").addEventListener("click",()=>go(idx-1));
+$("fsNext").addEventListener("click",()=>go(idx+1));
+$("helpBtn").addEventListener("click",()=>go(0));
+
+/* full screen: the map panel fills the screen; the browser's own full screen when it allows it */
+const mapPanel = $("mapPanel");
+function setFull(on){
+  document.body.classList.toggle("fullmap", on);
+  $("fsBtn").setAttribute("aria-pressed", String(on));
+  $("fsBtn").textContent = on ? "Exit full screen" : "Full screen";
+  if(on && !document.fullscreenElement && document.documentElement.requestFullscreen)
+    document.documentElement.requestFullscreen().catch(()=>{});
+  if(!on && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+}
+$("fsBtn").addEventListener("click",()=>setFull(!document.body.classList.contains("fullmap")));
+$("fsCardBtn").addEventListener("click",e=>{
+  const min = $("fsCard").classList.toggle("min");
+  e.currentTarget.textContent = min ? "Show card" : "Hide card"; });
+document.addEventListener("fullscreenchange",()=>{
+  if(!document.fullscreenElement && document.body.classList.contains("fullmap")) setFull(false); });
+document.body.classList.add("sat");
+$("satBtn").addEventListener("click",e=>{
+  const on = document.body.classList.toggle("sat");
+  e.currentTarget.setAttribute("aria-pressed",String(on)); });
 $("themeBtn").addEventListener("click",()=>{
   const dark = matchMedia("(prefers-color-scheme: dark)").matches;
   const cur = document.documentElement.getAttribute("data-theme") || (dark?"dark":"light");
@@ -788,7 +1061,6 @@ function syncMode(){
   if(c) c.setAttribute("visibility", driving ? "visible" : "hidden");
   const map = document.getElementById("map");
   if(driving){
-    if(running) setRunning(false);
     paintZones(); frameCar(); camera();
     const ping = c && c.querySelector(".car-ping");   /* replay the locate pulse */
     if(ping){ ping.style.animation = "none"; void ping.getBoundingClientRect();
@@ -817,7 +1089,7 @@ function camera(){
     `${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
 }
 function say(msg, hit){
-  const m = $("hudMsg"); m.textContent = msg; m.classList.toggle("hit", !!hit);
+  const m = $("hudMsg"); m.textContent = msg; m.hidden = !msg; m.classList.toggle("hit", !!hit);
 }
 function loop(now){
   const dt = Math.min(0.05, (now-last)/1000); last = now;
@@ -838,11 +1110,11 @@ function loop(now){
 
   for(const i of DRIVABLE){
     const lm = LANDMARK[STOPS[i].id];
-    if(Math.hypot(car.x-X(lm.lon), car.y-Y(lm.lat)) < ZONE_R && !visited.has(i)){
+    if(Math.hypot(car.x-X(lm.lon), car.y-Y(lm.lat)) < (lm.zone||ZONE_R) && !visited.has(i)){
       visited.add(i); paintZones(); go(i);
       if(visited.size === DRIVABLE.length)
-        say("That is everything the fair built. The two red stops are not on this map — open them below.", true);
-      else say(`Stop ${i} — ${lm.label}`, true);
+        say("");
+      else say(`${STOPS[i].num}: ${lm.label}. ${DRIVABLE.length-visited.size} left to find.`, true);
     }
   }
   frameCar(); camera();
@@ -854,7 +1126,7 @@ $("driveBtn").addEventListener("click", ()=>{
   mode = mode === "drive" ? "present" : "drive";
   if(mode === "drive"){
     car.x = START.x; car.y = START.y; car.h = START.h; car.v = 0;
-    say("You are the red car. Press ↑ to drive north toward the Space Needle.");
+    say("You are the red car. Press ↑ to drive north. Drive into a ring to open a stop.");
   }
   syncMode();
 });
@@ -872,17 +1144,18 @@ addEventListener("keydown",e=>{
   if(e.target.matches("input,textarea")) return;
   if(mode === "drive"){
     if(e.key === "Escape"){ mode="present"; syncMode(); return; }
+    if(e.key === "f" || e.key === "F"){ $("fsBtn").click(); return; }
     const k = KEYMAP[e.key];
     if(k){ e.preventDefault(); keys.add(k); return; }
     if(e.key === " "){ e.preventDefault(); return; }
-    if(e.key === "S"){ $("scriptBtn").click(); }
     return;
   }
   if(e.key==="ArrowRight"){ e.preventDefault(); go(idx+1); }
   else if(e.key==="ArrowLeft"){ e.preventDefault(); go(idx-1); }
-  else if(e.key===" "){ e.preventDefault(); setRunning(!running); }
-  else if(e.key==="s"||e.key==="S"){ $("scriptBtn").click(); }
+  else if(e.key==="Escape" && document.body.classList.contains("fullmap")){ setFull(false); }
+  else if(e.key==="f"||e.key==="F"){ $("fsBtn").click(); }
   else if(e.key==="d"||e.key==="D"){ $("driveBtn").click(); }
+  else if(e.key==="m"||e.key==="M"){ $("satBtn").click(); }
 });
 addEventListener("keyup", e=>{ const k = KEYMAP[e.key]; if(k) keys.delete(k); });
 addEventListener("blur", ()=>keys.clear());
